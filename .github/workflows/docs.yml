@@ -1,0 +1,19 @@
+name: Documentation checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m pip install markdown-it-py==4.0.0 html5lib==1.1
+      - run: python .github/check.py
+      - run: python check.py
+      - run: |
+          npm install --no-save --ignore-scripts axe-core@4.10.3
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python .github/a11y.py
