@@ -9,7 +9,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 check.py
       - run: mkdir public && cp -r *.html style.css assets public/
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: public
   deploy:
